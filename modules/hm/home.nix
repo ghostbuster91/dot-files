@@ -181,6 +181,18 @@
         mru-sources = "@a(ss) []";
         sources = "[('xkb', 'pl')]";
       };
+      # Suspend when idle on battery and blank the screen; otherwise an idle
+      # laptop stays fully awake at 100% backlight (~20W) and drains the
+      # battery in a few hours. On AC we only blank the screen, never suspend.
+      "org/gnome/settings-daemon/plugins/power" = {
+        sleep-inactive-battery-type = "suspend";
+        sleep-inactive-battery-timeout = lib.hm.gvariant.mkInt32 3600; # 60 min
+        sleep-inactive-ac-type = "nothing";
+        idle-dim = true;
+      };
+      "org/gnome/desktop/session" = {
+        idle-delay = lib.hm.gvariant.mkUint32 300; # blank screen after 5 min
+      };
       "org/gnome/settings-daemon/plugins/media-keys" = {
         custom-keybindings = [
           "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
